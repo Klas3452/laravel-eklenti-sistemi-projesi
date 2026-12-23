@@ -39,8 +39,9 @@ Commit history:
 | `e32f5b639a378c312945e70648945637917d7a9e` | `chore: establish Laravel 13 platform foundation` | Passed; 108 files, non-force |
 | `3dc6a0d57a63c525ac7bddd80eca5de69b1112e3` | `ci: prepare Laravel runtime directories` | Passed; non-force |
 | `f9192472c617d2666b7f2c620625106041afbef8` | `ci: set ephemeral app key for Laravel tests` | Passed; non-force |
+| `c1cf8d9d6dc4ff3c154599aaa16e2ecb38451fbb` | `docs: record Phase 01 acceptance results` | Passed; non-force |
 
-Remote `main` points to `f9192472c617d2666b7f2c620625106041afbef8`.
+After the report commit, remote `main` was verified at `c1cf8d9d6dc4ff3c154599aaa16e2ecb38451fbb`.
 
 The first commit message is `chore: establish Laravel 13 platform foundation`. The user authorized this commit and push flow; force push will not be used.
 
@@ -52,11 +53,11 @@ The first commit message is `chore: establish Laravel 13 platform foundation`. T
 
 `.github/workflows/quality.yml` is present. It selects PHP 8.3 and runs lock-based Composer install, Composer validation, the Laravel 13 platform guard, Artisan bootstrap, PHPUnit/Laravel tests, Pint, and ignore/secret checks with read-only workflow permissions.
 
-Local evidence: PHP 8.3.26, Laravel Framework 13.49.0, Composer validation passed, platform guard passed, 2 tests/2 assertions passed, and Pint passed. Hosted run #1 failed because the clean runner lacked `bootstrap/cache` ([run #1](https://github.com/Klas3452/laravel-eklenti-sistemi-projesi/actions/runs/51340246182)); workflow runtime-directory preparation fixed it. Run #2 passed Composer install, metadata validation, version guard, and Artisan bootstrap, but PHPUnit failed because `APP_KEY` was absent ([run #2](https://github.com/Klas3452/laravel-eklenti-sistemi-projesi/actions/runs/51341382494)). The workflow now creates runtime directories and a per-run ephemeral app key. Hosted run #3 passed every step on commit `f9192472c617d2666b7f2c620625106041afbef8` ([run #3](https://github.com/Klas3452/laravel-eklenti-sistemi-projesi/actions/runs/51341899671)): PHP 8.3, locked Composer install, Composer validation, Laravel 13 guard, Artisan bootstrap, PHPUnit, Pint, and ignore/secret checks.
+Local evidence: PHP 8.3.26, Laravel Framework 13.49.0, Composer validation passed, platform guard passed, 2 tests/2 assertions passed, and Pint passed. Hosted run #1 failed because the clean runner lacked `bootstrap/cache` ([run #1](https://github.com/Klas3452/laravel-eklenti-sistemi-projesi/actions/runs/51340246182)); workflow runtime-directory preparation fixed it. Run #2 passed Composer install, metadata validation, version guard, and Artisan bootstrap, but PHPUnit failed because `APP_KEY` was absent ([run #2](https://github.com/Klas3452/laravel-eklenti-sistemi-projesi/actions/runs/51341382494)). The workflow now creates runtime directories and a per-run ephemeral app key. Hosted runs #3 and #4 passed every step ([run #3](https://github.com/Klas3452/laravel-eklenti-sistemi-projesi/actions/runs/51341899671), [run #4](https://github.com/Klas3452/laravel-eklenti-sistemi-projesi/actions/runs/51342495751)): PHP 8.3, locked Composer install, Composer validation, Laravel 13 guard, Artisan bootstrap, PHPUnit, Pint, and ignore/secret checks.
 
 ## 7. Final decision
 
-**PASS.** The initial commit and both CI fixes are pushed without force. Hosted run #3 passes all required checks. The MySQL connection passes a read-only check, and no database changes were made. `.env` stayed ignored, `.env.example` is committed, and the secret/path scan found no prohibited content. Markdown whitespace was corrected as requested; remaining initial-snapshot whitespace findings are limited to three Laravel welcome-view lines and extra EOF blank lines in two JSON schemas, which were left unchanged because the instruction limited formatting edits to Markdown. Phase 01 is technically ready for user acceptance; Phase 02 remains gated on that decision.
+**PASS.** The initial commit, both CI fixes, and the report update are pushed without force. Hosted runs #3 and #4 pass all required checks. The MySQL connection passes a read-only check, and no database changes were made. `.env` stayed ignored, `.env.example` is committed, and the secret/path scan found no prohibited content. Markdown whitespace was corrected as requested; remaining initial-snapshot whitespace findings are limited to three Laravel welcome-view lines and extra EOF blank lines in two JSON schemas, which were left unchanged because the instruction limited formatting edits to Markdown. Phase 01 is technically ready for user acceptance; Phase 02 remains gated on that decision.
 
 ## 8. Commit inventory
 

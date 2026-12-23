@@ -9,8 +9,8 @@
 
 - Laravel Framework: `13.49.0` in `composer.lock` and `vendor`; Laragon-selected PHP 8.3.26 CLI successfully reports Laravel Framework 13.49.0 through Artisan.
 - Laragon Composer PHAR: `2.4.1`; `composer validate --no-check-publish` reports `composer.json is valid`.
-- Project-local Git identity is `Klas3452 <gencsarp@gmail.com>`. Foundation commit `e32f5b639a378c312945e70648945637917d7a9e` and two CI fixes are pushed to `origin/main` without force; current commit is `f9192472c617d2666b7f2c620625106041afbef8`.
-- Hosted CI run #3 passed PHP 8.3, locked Composer install, Composer validation, Laravel 13 guard, Artisan bootstrap, PHPUnit, Pint, and secret/ignore checks. Runs #1 and #2 failures and their fixes are recorded in the Phase 01 reports.
+- Project-local Git identity is `Klas3452 <gencsarp@gmail.com>`. Foundation commit and CI fixes are pushed to `origin/main` without force. Report update commit `c1cf8d9d6dc4ff3c154599aaa16e2ecb38451fbb` was pushed successfully.
+- Hosted CI runs #3 and #4 passed PHP 8.3, locked Composer install, Composer validation, Laravel 13 guard, Artisan bootstrap, PHPUnit, Pint, and secret/ignore checks. Runs #1 and #2 failures and their fixes are recorded in the Phase 01 reports.
 - Local `.env` and `.env.example` select MySQL `pazar` on `127.0.0.1:3306` with `root` and empty password. Laravel read-only `SELECT 1` succeeded; no migration or data mutation was run.
 - System PATH does not expose `php`/`composer`; direct Laragon paths work. Runtime extensions outside the selected PHP are not verified here.
 
