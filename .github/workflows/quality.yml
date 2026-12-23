@@ -1,0 +1,65 @@
+name: Quality
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  laravel-quality:
+    name: PHP 8.3 / Laravel 13
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up PHP 8.3 and Composer
+        uses: shivammathur/setup-php@2.41.0
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          extensions: bcmath, ctype, curl, dom, fileinfo, mbstring, openssl, pdo, pdo_sqlite, tokenizer, xml
+          coverage: none
+
+      - name: Install locked dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Validate Composer metadata
+        run: composer validate --no-check-publish --no-interaction
+
+      - name: Verify PHP and Laravel platform versions
+        run: php scripts/ci/verify-platform.php
+
+      - name: Verify Laravel bootstrap
+        run: php artisan --version
+
+      - name: Run PHPUnit and Laravel tests
+        run: php artisan test
+
+      - name: Check PHP formatting
+        run: vendor/bin/pint --test
+
+      - name: Check Git ignore rules and tracked secret paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          git ls-files --error-unmatch .env.example >/dev/null
+          if git check-ignore --quiet .env.example; then
+            echo '.env.example must remain trackable.'
+            exit 1
+          fi
+          for path in .env .env.local .env.production vendor/example.php node_modules/example.js storage/logs/example.log storage/framework/views/example.php bootstrap/cache/example.php database/example.sqlite public/hot public/build/example.js coverage/clover.xml secrets/private.pem; do
+            git check-ignore --quiet "$path" || { echo "Expected ignored path: $path"; exit 1; }
+          done
+          if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -vE '(^|/)\.env\.example$'; then
+            echo 'A private .env file is tracked.'
+            exit 1
+          fi
+          if git ls-files | grep -E '(^|/)(vendor/|node_modules/|storage/logs/|storage/framework/|bootstrap/cache/|database/[^/]+\.(sqlite3?|db)$|public/hot$|public/build/|coverage/|secrets/|\.secrets/)|\.(pem|p12|pfx|key)$'; then
+            echo 'A secret, generated, dependency, or database path is tracked.'
+            exit 1
+          fi

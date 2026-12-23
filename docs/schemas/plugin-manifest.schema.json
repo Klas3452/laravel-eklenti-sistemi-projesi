@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform.example/schemas/plugin-manifest-1.0.schema.json",
+  "title": "Platform Plugin Manifest",
+  "description": "Proposed immutable package declaration. The example URL is a placeholder.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "vendor", "name", "version", "type", "platform", "surfaces", "provider", "routes", "menus", "settings", "migrations", "translations", "blocks", "widgets", "events", "lifecycle"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*(\\.[a-z0-9][a-z0-9-]*)+$", "description": "Immutable reverse-domain ID; runtime validator requires first segment to equal vendor."},
+    "vendor": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 120},
+    "description": {"type": "string", "maxLength": 4000},
+    "version": {"$ref": "#/$defs/semver"},
+    "type": {"enum": ["foundation", "feature", "integration", "utility"]},
+    "platform": {
+      "type": "object", "additionalProperties": false, "required": ["plugin_api", "laravel", "php"],
+      "properties": {"plugin_api": {"$ref": "#/$defs/versionRange"}, "laravel": {"$ref": "#/$defs/versionRange"}, "php": {"$ref": "#/$defs/versionRange"}}
+    },
+    "surfaces": {
+      "type": "object", "additionalProperties": false, "required": ["admin", "storefront", "api"],
+      "properties": {"admin": {"type": "boolean"}, "storefront": {"type": "boolean"}, "api": {"type": "boolean"}}
+    },
+    "provider": {"$ref": "#/$defs/relativePhpClass"},
+    "dependencies": {"$ref": "#/$defs/dependencyMap"},
+    "optional_dependencies": {"$ref": "#/$defs/dependencyMap"},
+    "conflicts": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/pluginId"}},
+    "permissions": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"}},
+    "capabilities": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z][a-z0-9._-]*$"}},
+    "routes": {"type": "array", "items": {"$ref": "#/$defs/route"}},
+    "menus": {"type": "array", "items": {"$ref": "#/$defs/menu"}},
+    "settings": {"type": "array", "items": {"$ref": "#/$defs/setting"}},
+    "migrations": {"type": "array", "items": {"$ref": "#/$defs/migration"}},
+    "translations": {"type": "array", "items": {"$ref": "#/$defs/translation"}},
+    "blocks": {"type": "array", "items": {"$ref": "#/$defs/componentRef"}},
+    "widgets": {"type": "array", "items": {"$ref": "#/$defs/componentRef"}},
+    "events": {"type": "array", "items": {"$ref": "#/$defs/event"}},
+    "lifecycle": {"$ref": "#/$defs/lifecycle"},
+    "publisher": {"$ref": "#/$defs/publisher"},
+    "license": {"type": "string", "minLength": 1, "maxLength": 120}
+  },
+  "$defs": {
+    "semver": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"},
+    "versionRange": {"type": "string", "minLength": 1, "maxLength": 128, "description": "Composer-style range; parsed by the runtime validator."},
+    "pluginId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*(\\.[a-z0-9][a-z0-9-]*)+$"},
+    "relativePath": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9_./-]+$", "description": "Runtime must canonicalize and ensure path remains inside package root."},
+    "relativePhpClass": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\\\[A-Za-z_][A-Za-z0-9_]*)+$"},
+    "dependencyMap": {"type": "object", "propertyNames": {"$ref": "#/$defs/pluginId"}, "additionalProperties": {"$ref": "#/$defs/versionRange"}},
+    "route": {"type": "object", "additionalProperties": false, "required": ["id", "surface", "method", "uri", "name", "handler"], "properties": {"id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"}, "surface": {"enum": ["admin", "storefront", "api"]}, "method": {"enum": ["GET", "POST", "PUT", "PATCH", "DELETE"]}, "uri": {"type": "string", "pattern": "^(?!/)[A-Za-z0-9_/{}/.-]*$", "description": "Surface-relative path without leading slash; Core applies the surface prefix."}, "name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"}, "handler": {"$ref": "#/$defs/relativePhpClass"}, "permission": {"type": "string"}}},
+    "menu": {"type": "object", "additionalProperties": false, "required": ["id", "surface", "label_key", "permission", "route_name"], "properties": {"id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"}, "surface": {"enum": ["admin", "storefront"]}, "parent_id": {"type": "string"}, "label_key": {"type": "string", "minLength": 1}, "permission": {"type": "string", "minLength": 1}, "route_name": {"type": "string", "minLength": 1}, "order": {"type": "integer", "minimum": 0}}},
+    "setting": {"type": "object", "additionalProperties": false, "required": ["id", "surface", "schema"], "properties": {"id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"}, "surface": {"enum": ["admin", "storefront", "shared"]}, "schema": {"type": "object"}, "secret": {"type": "boolean", "default": false}}},
+    "migration": {"type": "object", "additionalProperties": false, "required": ["id", "path", "mode"], "properties": {"id": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+$"}, "path": {"$ref": "#/$defs/relativePath"}, "mode": {"enum": ["install", "upgrade"]}, "checksum": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"}}},
+    "translation": {"type": "object", "additionalProperties": false, "required": ["surface", "locale", "path"], "properties": {"surface": {"enum": ["admin", "storefront", "shared"]}, "locale": {"type": "string", "pattern": "^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$"}, "path": {"$ref": "#/$defs/relativePath"}}},
+    "componentRef": {"type": "object", "additionalProperties": false, "required": ["id", "path", "contract_version", "surfaces"], "properties": {"id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"}, "path": {"$ref": "#/$defs/relativePath"}, "contract_version": {"$ref": "#/$defs/semver"}, "surfaces": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["admin", "storefront"]}}}},
+    "event": {"type": "object", "additionalProperties": false, "required": ["id", "direction", "contract_version", "class"], "properties": {"id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"}, "direction": {"enum": ["publishes", "subscribes"]}, "contract_version": {"$ref": "#/$defs/semver"}, "class": {"$ref": "#/$defs/relativePhpClass"}, "idempotent": {"type": "boolean", "default": false}}},
+    "lifecycle": {"type": "object", "additionalProperties": false, "required": ["handlers", "disable_preserves_data", "uninstall_purges_data"], "properties": {"handlers": {"type": "object", "additionalProperties": false, "properties": {"install": {"$ref": "#/$defs/relativePhpClass"}, "enable": {"$ref": "#/$defs/relativePhpClass"}, "disable": {"$ref": "#/$defs/relativePhpClass"}, "upgrade": {"$ref": "#/$defs/relativePhpClass"}, "uninstall": {"$ref": "#/$defs/relativePhpClass"}}}, "disable_preserves_data": {"const": true}, "uninstall_purges_data": {"const": false}, "supports_recovery": {"const": true}}},
+    "publisher": {"type": "object", "additionalProperties": false, "required": ["name"], "properties": {"name": {"type": "string", "minLength": 1}, "url": {"type": "string", "format": "uri"}, "support_url": {"type": "string", "format": "uri"}}
+  }
+}
+
+
+}

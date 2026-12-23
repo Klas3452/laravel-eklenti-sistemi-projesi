@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platform.example/schemas/layout-definition-1.0.schema.json",
+  "title": "Platform Layout Definition",
+  "description": "Proposed revisioned composition model. Cross-record registry and ownership checks are runtime responsibilities.",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "id", "surface", "page_type", "theme_id", "status", "revision", "sections"],
+  "properties": {
+    "schema_version": {"const": "1.0"}, "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+    "surface": {"enum": ["admin", "storefront"]}, "page_type": {"type": "string", "minLength": 1}, "theme_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["draft", "published"]}, "revision": {"type": "integer", "minimum": 1},
+    "sections": {"type": "array", "items": {"$ref": "#/$defs/section"}},
+    "conditions": {"type": "array", "items": {"$ref": "#/$defs/condition"}}
+  },
+  "$defs": {
+    "section": {"type": "object", "additionalProperties": false, "required": ["id", "order", "rows", "responsive"], "properties": {"id": {"type": "string"}, "order": {"type": "integer", "minimum": 0}, "region": {"type": "string"}, "rows": {"type": "array", "items": {"$ref": "#/$defs/row"}}, "responsive": {"$ref": "#/$defs/responsive"}, "spacing": {"$ref": "#/$defs/spacing"}}},
+    "row": {"type": "object", "additionalProperties": false, "required": ["id", "order", "columns"], "properties": {"id": {"type": "string"}, "order": {"type": "integer", "minimum": 0}, "columns": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/column"}}}},
+    "column": {"type": "object", "additionalProperties": false, "required": ["id", "span", "placements"], "properties": {"id": {"type": "string"}, "span": {"type": "integer", "minimum": 1, "maximum": 12}, "placements": {"type": "array", "items": {"$ref": "#/$defs/placement"}}}},
+    "placement": {"type": "object", "additionalProperties": false, "required": ["id", "component_id", "owner_plugin", "order", "settings", "alignment", "width_mode", "responsive"], "properties": {"id": {"type": "string"}, "component_id": {"type": "string"}, "owner_plugin": {"type": "string"}, "order": {"type": "integer", "minimum": 0}, "settings": {"type": "object"}, "alignment": {"enum": ["start", "center", "end", "stretch"]}, "width_mode": {"enum": ["content", "auto", "container", "full_bleed", "fixed", "percentage", "grid"]}, "width_value": {"type": ["number", "string"]}, "responsive": {"$ref": "#/$defs/responsive"}, "conditions": {"type": "array", "items": {"$ref": "#/$defs/condition"}}}},
+    "responsive": {"type": "object", "additionalProperties": false, "properties": {"desktop": {"$ref": "#/$defs/device"}, "tablet": {"$ref": "#/$defs/device"}, "mobile": {"$ref": "#/$defs/device"}}},
+    "device": {"type": "object", "additionalProperties": false, "properties": {"visible": {"type": "boolean"}, "order": {"type": "integer", "minimum": 0}, "span": {"type": "integer", "minimum": 1, "maximum": 12}, "width_mode": {"enum": ["content", "auto", "container", "full_bleed", "fixed", "percentage", "grid"]}, "alignment": {"enum": ["start", "center", "end", "stretch"]}, "target_region": {"type": "string"}, "spacing": {"$ref": "#/$defs/spacing"}}},
+    "spacing": {"type": "object", "additionalProperties": false, "properties": {"gap": {"type": "string"}, "margin": {"type": "string"}, "padding": {"type": "string"}}},
+    "condition": {"type": "object", "additionalProperties": false, "required": ["type", "operator", "value"], "properties": {"type": {"enum": ["page_type", "page_id", "route", "locale", "country", "authenticated", "role", "user_segment", "device", "date_window", "plugin_enabled"]}, "operator": {"enum": ["eq", "neq", "in", "not_in", "between"]}, "value": {"type": ["string", "number", "boolean", "array", "object"]}}}
+  }
+}
+
