@@ -3,18 +3,18 @@
 **Project:** `D:\laragon\www\pazar`
 **Date:** 2026-12-23
 **Phase 00:** Accepted by user; ADR-0001–0010 remain Accepted.
-**Phase 01 result:** **CONDITIONAL PASS — Git/CI closure blocked on user inputs and approval.**
+**Phase 01 result:** **CONDITIONAL PASS — hosted CI rerun pending.**
 
 ## 1. Scope and preserved work
 
-The existing Phase 01 foundation remains intact. The Laravel runtime, Composer dependencies, migrations, database, application behavior, and existing tests were not changed in this closure check. The user-provided `origin` was added. No GitHub repository was created, no commit or push has yet been performed, and no dependency or database mutation was run.
+The existing Phase 01 foundation remains intact. The Laravel runtime, Composer dependencies, migrations, database, application behavior, and existing tests were not changed in this closure check. The user-provided `origin` was added; the repository was empty before the initial commit. No dependency or database mutation was run.
 
 ## 2. Git working tree and staged snapshot
 
-- Local repository: branch `main`, no commits yet.
-- `git status --short`: reports the initial snapshot as staged additions.
-- `git diff --cached --stat`: **108 files changed, 42,587 insertions** after the permitted Markdown whitespace cleanup, MySQL configuration, and pre-commit inventory.
-- `git diff --cached --name-only`: all 108 paths reviewed and classified as project source, configuration, or documentation.
+- Local repository: branch `main`, initial commit created and pushed; `main` tracks `origin/main`.
+- `git status --short`: clean immediately after the initial push; a CI follow-up workflow edit is now pending locally.
+- Pre-commit `git diff --cached --stat`: **108 files changed, 42,587 insertions** after the permitted Markdown whitespace cleanup, MySQL configuration, and pre-commit inventory.
+- Pre-commit `git diff --cached --name-only`: all 108 paths reviewed and classified as project source, configuration, or documentation.
 - `git diff --check`: passed; no unstaged whitespace errors.
 - `git diff --cached --check`: not clean. Markdown whitespace was cleaned in 19 documents. Remaining findings are three trailing whitespace lines in Laravel's `resources/views/welcome.blade.php` and an extra EOF blank line in each of two JSON schema files. Those non-Markdown files were not reformatted.
 
@@ -30,7 +30,9 @@ The staged paths were checked against secret and generated-path patterns. **No p
 - `git config user.email`: `gencsarp@gmail.com`.
 - `origin`: `https://github.com/Klas3452/laravel-eklenti-sistemi-projesi.git`.
 - Git Credential Manager authenticated the `Klas3452` account. Authenticated `git ls-remote --heads --tags origin` returned no refs; the remote is empty.
-- Initial commit has not been created. No push was attempted.
+- Initial commit and push succeeded without force.
+
+Initial commit: `e32f5b639a378c312945e70648945637917d7a9e`, message `chore: establish Laravel 13 platform foundation`. Push to `origin/main` succeeded without force. Remote `main` points to this commit.
 
 The first commit message is `chore: establish Laravel 13 platform foundation`. The user authorized this commit and push flow; force push will not be used.
 
@@ -42,15 +44,15 @@ The first commit message is `chore: establish Laravel 13 platform foundation`. T
 
 `.github/workflows/quality.yml` is present. It selects PHP 8.3 and runs lock-based Composer install, Composer validation, the Laravel 13 platform guard, Artisan bootstrap, PHPUnit/Laravel tests, Pint, and ignore/secret checks with read-only workflow permissions.
 
-Local evidence from the Phase 01 run: PHP 8.3.26, Laravel Framework 13.49.0, Composer validation passed, platform guard passed, 2 tests/2 assertions passed, and Pint passed. GitHub-hosted Actions has **not** run because no remote or commit exists. Hosted CI success is unverified. A push requires the user's explicit permission.
+Local evidence from the Phase 01 run: PHP 8.3.26, Laravel Framework 13.49.0, Composer validation passed, platform guard passed, 2 tests/2 assertions passed, and Pint passed. Hosted run #1 for the initial commit failed during Composer's `artisan package:discover`: a clean runner did not contain `bootstrap/cache` ([run #1](https://github.com/Klas3452/laravel-eklenti-sistemi-projesi/actions/runs/51340246182)). The workflow now creates Laravel writable runtime directories before Composer install. The follow-up commit and rerun are pending.
 
 ## 7. Final decision
 
-**CONDITIONAL PASS.** Local application and quality checks pass, the staged-path/content safety scan found no prohibited files or high-confidence credential signatures, MySQL read-only connectivity passed, and the authenticated remote is empty. Phase 01 cannot receive PASS until commit/push complete and hosted CI succeeds. Phase 02 remains gated on Phase 01 user acceptance.
+**CONDITIONAL PASS.** Local application and quality checks pass, the staged-path/content safety scan found no prohibited files or high-confidence credential signatures, MySQL read-only connectivity passed, and the initial commit was pushed to an initially empty remote. Phase 01 cannot receive PASS until the runtime-directory fix is pushed and hosted CI succeeds. Phase 02 remains gated on Phase 01 user acceptance.
 
 ## 8. Commit inventory
 
-The pre-commit staged file list is recorded below. The post-commit file list and commit hash will be recorded after commit. The user authorized commit and push after safety checks; no force push will be used.
+The pre-commit staged file list is recorded below. Post-commit verification found the same 108 paths in commit `e32f5b639a378c312945e70648945637917d7a9e`; `git show --pretty=format: --name-only HEAD` matched the recorded pre-commit inventory exactly.
 
 ### Pre-commit staged paths
 

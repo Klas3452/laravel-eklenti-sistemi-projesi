@@ -2,7 +2,7 @@
 
 **Project:** `D:\laragon\www\pazar`
 **Phase 00:** Accepted by the user on 2026-12-23 (record: `PHASE_00_USER_ACCEPTANCE.md`)
-**Phase 01 status:** Foundation changes implemented; acceptance is conditional on authenticated remote inspection, first-commit review, push/hosted CI, and user acceptance.
+**Phase 01 status:** Foundation, initial commit, and push completed; acceptance is conditional on a successful hosted CI rerun and user acceptance.
 **Decision:** **CONDITIONAL PASS**
 
 ## 1. Phase summary
@@ -26,9 +26,9 @@ The Laravel 13 foundation and local safety setup are in place. No business modul
 
 - Git `2.56.0.windows.4` is installed and callable from this environment.
 - Initialized a local repository on branch `main`; there was no prior `.git` history and no verified remote was present.
-- No remote was added, and no push was attempted.
+- Added the user-provided `origin` after verifying the remote was empty. Initial push to `origin/main` succeeded without force.
 - A safety copy was created at `D:\laragon\www\pazar-safety-backup-20261223_150927_945` before repository initialization. It contains 109 files. `.env`, dependency/runtime directories, generated storage, and SQLite/database files were excluded from this source/documentation copy.
-- Project-local Git `user.name` is `Klas3452` and `user.email` is `gencsarp@gmail.com`, as supplied by the user. `origin` is set to the user-provided GitHub URL. Anonymous `git ls-remote` requires authentication; Git Credential Manager sign-in is pending. No commit or push has been performed. The 107-file foundation snapshot plus closure report remain staged.
+- Project-local Git identity is `Klas3452 <gencsarp@gmail.com>`. Git Credential Manager authenticated the matching GitHub account. Commit `e32f5b639a378c312945e70648945637917d7a9e` (`chore: establish Laravel 13 platform foundation`) contains 108 files and is pushed to `origin/main`.
 
 ## 5. `.gitignore` checks
 
@@ -51,7 +51,7 @@ Local result: passed on PHP 8.3.26 with Laravel 13.49.0 locked and installed.
 
 Added `.github/workflows/quality.yml` with read-only token permissions. It checks out the repository, sets up PHP 8.3 and Composer, installs dependencies from the lock file, validates Composer metadata, runs the platform guard and Laravel bootstrap check, runs tests, checks Pint formatting, and checks Git ignore/secret paths. Action references use released versions `actions/checkout@v7.0.1` and `shivammathur/setup-php@2.41.0`.
 
-The workflow file is present and locally inspected. No GitHub remote is configured, so no hosted Actions run exists yet; workflow success is not claimed.
+Hosted Actions run #1 failed during Composer `package:discover` because the clean runner lacked `bootstrap/cache`. The workflow has been corrected to create writable Laravel runtime directories before Composer install; run #2 is pending.
 
 ## 9. Core folder structure
 
@@ -75,13 +75,13 @@ Added `docs/Architecture/DEVELOPMENT_ENVIRONMENT.md` covering verified Laragon p
 | Secret/database tracked-file scan | Pass — no prohibited secret/database/dependency/runtime paths are staged; `.env.example` remains included |
 | `git diff --check` | Pass |
 | `git diff --cached --check` | Markdown whitespace cleaned in 19 documents; three trailing whitespace lines remain in the existing Laravel welcome view and two JSON schemas have an extra EOF blank line |
-| CI workflow definition | Present; hosted execution pending |
+| CI workflow | Run #1 failed at `package:discover`; runtime-directory preparation added; rerun pending |
 
 No pre-existing failing tests were observed.
 
 ## 12. Security and data assessment
 
-No migration was created, deleted, or edited, and no database mutation was run. Both `.env` and `.env.example` now specify the requested local MySQL settings; `.env` remains ignored. Laravel's MySQL connection passed a read-only `SELECT 1`. `composer.lock` was preserved. No plugin/theme/layout engines, commercial modules, or Blade conversions were started. No Git push was attempted.
+No migration was created, deleted, or edited, and no database mutation was run. Both `.env` and `.env.example` specify the requested local MySQL settings; `.env` remains ignored. Laravel's MySQL connection passed a read-only `SELECT 1`. `composer.lock` was preserved. No plugin/theme/layout engines, commercial modules, or Blade conversions were started. The initial commit was pushed without force.
 
 Markdown whitespace and extra EOF blank lines were cleaned in 19 documents only. `git diff --cached --check` still reports three trailing whitespace lines in the pre-existing Laravel welcome view and an extra EOF blank line in each of two JSON schemas; those non-Markdown files were not changed for whitespace.
 
@@ -125,10 +125,10 @@ The local `.git` metadata was initialized. `composer.json`, `composer.lock`, PHP
 - [x] CI workflow and Core foundation layout created.
 - [x] Environment guide created.
 - [x] Existing tests and local quality checks pass.
-- [ ] Owner Git identity configured and initial commit reviewed/created.
-- [ ] Hosted CI run succeeds.
+- [x] User Git identity configured; 108-file initial commit created and pushed to empty `origin/main`.
+- [ ] Hosted CI succeeds after runtime-directory preparation.
 - [ ] Phase 01 explicitly accepted by the user.
 
 ## 16. Final status
 
-**CONDITIONAL PASS.** Local implementation and checks passed. Phase 01 is not marked complete because no real Git author identity is configured, there is no verified remote for hosted CI, and the Phase 01 acceptance decision remains with the user. Do not begin Phase 02 until the owner resolves those items and accepts Phase 01.
+**CONDITIONAL PASS.** Local implementation, MySQL read-only connectivity, first commit, and push passed. Hosted CI run #1 failed because `bootstrap/cache` was absent on the clean runner; runtime-directory preparation is pushed pending a hosted rerun. Phase 01 remains subject to user acceptance. Do not begin Phase 02 until hosted checks pass and the user accepts Phase 01.

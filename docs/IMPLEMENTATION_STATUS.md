@@ -9,7 +9,8 @@
 
 - Laravel Framework: `13.49.0` in `composer.lock` and `vendor`; Laragon-selected PHP 8.3.26 CLI successfully reports Laravel Framework 13.49.0 through Artisan.
 - Laragon Composer PHAR: `2.4.1`; `composer validate --no-check-publish` reports `composer.json is valid`.
-- Local Git repository is initialized on `main`; the initial commit is pending. Project-local `user.name`/`user.email` are set from user-supplied values. `origin` is the supplied GitHub URL; authenticated remote inspection is pending Git Credential Manager sign-in. The 107-file foundation snapshot plus final report are staged (108 files total).
+- Project-local Git identity is `Klas3452 <gencsarp@gmail.com>`. Initial commit `e32f5b639a378c312945e70648945637917d7a9e` with 108 files is pushed to `origin/main` without force.
+- Hosted CI run #1 failed because a clean runner lacked `bootstrap/cache` during Composer package discovery. The workflow now prepares writable runtime directories; the rerun is pending.
 - Local `.env` and `.env.example` select MySQL `pazar` on `127.0.0.1:3306` with `root` and empty password. Laravel read-only `SELECT 1` succeeded; no migration or data mutation was run.
 - System PATH does not expose `php`/`composer`; direct Laragon paths work. Runtime extensions outside the selected PHP are not verified here.
 
@@ -18,7 +19,7 @@
 | Phase | Name | Status |
 |---|---|---|
 | 00 | Architecture and requirements freeze | Accepted by user on 2026-12-23; ADR-0001–0010 Accepted |
-| 01 | Laravel 13 project foundation | In progress — local checks pass; initial commit identity/approval, remote, and hosted CI remain pending |
+| 01 | Laravel 13 project foundation | In progress — initial commit/push and local checks pass; hosted CI rerun pending |
 | 02 | Core and Admin foundation | Not started |
 | 03 | Plugin Engine and manifest registry | Not started |
 | 04 | Plugin lifecycle and dependencies | Not started |
