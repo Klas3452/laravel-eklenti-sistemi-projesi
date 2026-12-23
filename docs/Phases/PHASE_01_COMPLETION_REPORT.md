@@ -51,7 +51,7 @@ Local result: passed on PHP 8.3.26 with Laravel 13.49.0 locked and installed.
 
 Added `.github/workflows/quality.yml` with read-only token permissions. It checks out the repository, sets up PHP 8.3 and Composer, installs dependencies from the lock file, validates Composer metadata, runs the platform guard and Laravel bootstrap check, runs tests, checks Pint formatting, and checks Git ignore/secret paths. Action references use released versions `actions/checkout@v7.0.1` and `shivammathur/setup-php@2.41.0`.
 
-Hosted Actions run #1 failed during Composer `package:discover` because the clean runner lacked `bootstrap/cache`. The workflow has been corrected to create writable Laravel runtime directories before Composer install; run #2 is pending.
+Hosted Actions run #1 failed during Composer `package:discover` because the clean runner lacked `bootstrap/cache`; runtime-directory creation fixed that. Run #2 passed Composer install, validation, version guard, and bootstrap, then failed PHPUnit because the clean runner had no `APP_KEY`. A workflow step now generates an ephemeral test key; run #3 is pending.
 
 ## 9. Core folder structure
 
@@ -75,7 +75,7 @@ Added `docs/Architecture/DEVELOPMENT_ENVIRONMENT.md` covering verified Laragon p
 | Secret/database tracked-file scan | Pass — no prohibited secret/database/dependency/runtime paths are staged; `.env.example` remains included |
 | `git diff --check` | Pass |
 | `git diff --cached --check` | Markdown whitespace cleaned in 19 documents; three trailing whitespace lines remain in the existing Laravel welcome view and two JSON schemas have an extra EOF blank line |
-| CI workflow | Run #1 failed at `package:discover`; runtime-directory preparation added; rerun pending |
+| CI workflow | Run #1 missing `bootstrap/cache`; run #2 tests missing `APP_KEY`; runtime-directory and ephemeral-key fixes added; run #3 pending |
 
 No pre-existing failing tests were observed.
 
@@ -131,4 +131,4 @@ The local `.git` metadata was initialized. `composer.json`, `composer.lock`, PHP
 
 ## 16. Final status
 
-**CONDITIONAL PASS.** Local implementation, MySQL read-only connectivity, first commit, and push passed. Hosted CI run #1 failed because `bootstrap/cache` was absent on the clean runner; runtime-directory preparation is pushed pending a hosted rerun. Phase 01 remains subject to user acceptance. Do not begin Phase 02 until hosted checks pass and the user accepts Phase 01.
+**CONDITIONAL PASS.** Local implementation, MySQL read-only connectivity, first commit, and push passed. Hosted CI run #1 exposed a missing `bootstrap/cache`; run #2 exposed a missing `APP_KEY` during tests. Both workflow fixes are in progress; run #3 must pass before Phase 01 can be accepted. Do not begin Phase 02 until hosted checks pass and the user accepts Phase 01.

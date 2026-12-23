@@ -10,7 +10,7 @@
 - Laravel Framework: `13.49.0` in `composer.lock` and `vendor`; Laragon-selected PHP 8.3.26 CLI successfully reports Laravel Framework 13.49.0 through Artisan.
 - Laragon Composer PHAR: `2.4.1`; `composer validate --no-check-publish` reports `composer.json is valid`.
 - Project-local Git identity is `Klas3452 <gencsarp@gmail.com>`. Initial commit `e32f5b639a378c312945e70648945637917d7a9e` with 108 files is pushed to `origin/main` without force.
-- Hosted CI run #1 failed because a clean runner lacked `bootstrap/cache` during Composer package discovery. The workflow now prepares writable runtime directories; the rerun is pending.
+- Hosted CI run #1 exposed missing `bootstrap/cache` (fixed). Run #2 passed Composer/version/bootstrap checks but failed tests for missing `APP_KEY`; the workflow now generates an ephemeral test key before PHPUnit, pending run #3.
 - Local `.env` and `.env.example` select MySQL `pazar` on `127.0.0.1:3306` with `root` and empty password. Laravel read-only `SELECT 1` succeeded; no migration or data mutation was run.
 - System PATH does not expose `php`/`composer`; direct Laragon paths work. Runtime extensions outside the selected PHP are not verified here.
 

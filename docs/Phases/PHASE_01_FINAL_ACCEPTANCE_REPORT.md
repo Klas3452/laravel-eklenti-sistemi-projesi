@@ -44,11 +44,11 @@ The first commit message is `chore: establish Laravel 13 platform foundation`. T
 
 `.github/workflows/quality.yml` is present. It selects PHP 8.3 and runs lock-based Composer install, Composer validation, the Laravel 13 platform guard, Artisan bootstrap, PHPUnit/Laravel tests, Pint, and ignore/secret checks with read-only workflow permissions.
 
-Local evidence from the Phase 01 run: PHP 8.3.26, Laravel Framework 13.49.0, Composer validation passed, platform guard passed, 2 tests/2 assertions passed, and Pint passed. Hosted run #1 for the initial commit failed during Composer's `artisan package:discover`: a clean runner did not contain `bootstrap/cache` ([run #1](https://github.com/Klas3452/laravel-eklenti-sistemi-projesi/actions/runs/51340246182)). The workflow now creates Laravel writable runtime directories before Composer install. The follow-up commit and rerun are pending.
+Local evidence: PHP 8.3.26, Laravel Framework 13.49.0, Composer validation passed, platform guard passed, 2 tests/2 assertions passed, and Pint passed. Hosted run #1 failed because `bootstrap/cache` was absent on the clean runner ([run #1](https://github.com/Klas3452/laravel-eklenti-sistemi-projesi/actions/runs/51340246182)); runtime-directory preparation fixed that. Run #2 then passed Composer install, Composer validation, the Laravel version guard, and Artisan bootstrap, but PHPUnit failed because `APP_KEY` was absent ([run #2](https://github.com/Klas3452/laravel-eklenti-sistemi-projesi/actions/runs/51341382494)). The workflow now generates a per-run ephemeral test key before PHPUnit. The second CI fix is not yet pushed; run #3 is pending.
 
 ## 7. Final decision
 
-**CONDITIONAL PASS.** Local application and quality checks pass, the staged-path/content safety scan found no prohibited files or high-confidence credential signatures, MySQL read-only connectivity passed, and the initial commit was pushed to an initially empty remote. Phase 01 cannot receive PASS until the runtime-directory fix is pushed and hosted CI succeeds. Phase 02 remains gated on Phase 01 user acceptance.
+**CONDITIONAL PASS.** Local application and quality checks pass, the staged-path/content safety scan found no prohibited files or high-confidence credential signatures, MySQL read-only connectivity passed, and the initial commit was pushed to the initially empty remote. Phase 01 cannot receive PASS until the ephemeral test-key fix is pushed and every hosted CI step succeeds. Phase 02 remains gated on Phase 01 user acceptance.
 
 ## 8. Commit inventory
 

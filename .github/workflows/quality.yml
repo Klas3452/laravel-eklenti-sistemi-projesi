@@ -40,6 +40,9 @@ jobs:
       - name: Verify Laravel bootstrap
         run: php artisan --version
 
+      - name: Generate ephemeral application key for tests
+        run: echo "APP_KEY=base64:$(php -r 'echo base64_encode(random_bytes(32));')" >> "$GITHUB_ENV"
+
       - name: Run PHPUnit and Laravel tests
         run: php artisan test
 
