@@ -1,7 +1,7 @@
 # Implementation Status
 
 **Current phase:** 01 — Laravel 13 Project Foundation
-**Current state:** Phase 00 explicitly accepted by the user on 2026-12-23; ADR-0001–0010 remain Accepted. Phase 01 work is in progress.
+**Current state:** Phase 00 explicitly accepted by the user on 2026-12-23; ADR-0001–0010 remain Accepted. Phase 01 technical checks pass and user acceptance is pending.
 **Acceptance record:** [Phase 00 user acceptance](Phases/PHASE_00_USER_ACCEPTANCE.md).
 **Phase 01 completion:** Local evidence and outstanding Git/CI gates are in [the Phase 01 report](Phases/PHASE_01_COMPLETION_REPORT.md) and [the final acceptance report](Phases/PHASE_01_FINAL_ACCEPTANCE_REPORT.md).
 
@@ -9,8 +9,8 @@
 
 - Laravel Framework: `13.49.0` in `composer.lock` and `vendor`; Laragon-selected PHP 8.3.26 CLI successfully reports Laravel Framework 13.49.0 through Artisan.
 - Laragon Composer PHAR: `2.4.1`; `composer validate --no-check-publish` reports `composer.json is valid`.
-- Project-local Git identity is `Klas3452 <gencsarp@gmail.com>`. Initial commit `e32f5b639a378c312945e70648945637917d7a9e` with 108 files is pushed to `origin/main` without force.
-- Hosted CI run #1 exposed missing `bootstrap/cache` (fixed). Run #2 passed Composer/version/bootstrap checks but failed tests for missing `APP_KEY`; the workflow now generates an ephemeral test key before PHPUnit, pending run #3.
+- Project-local Git identity is `Klas3452 <gencsarp@gmail.com>`. Foundation commit `e32f5b639a378c312945e70648945637917d7a9e` and two CI fixes are pushed to `origin/main` without force; current commit is `f9192472c617d2666b7f2c620625106041afbef8`.
+- Hosted CI run #3 passed PHP 8.3, locked Composer install, Composer validation, Laravel 13 guard, Artisan bootstrap, PHPUnit, Pint, and secret/ignore checks. Runs #1 and #2 failures and their fixes are recorded in the Phase 01 reports.
 - Local `.env` and `.env.example` select MySQL `pazar` on `127.0.0.1:3306` with `root` and empty password. Laravel read-only `SELECT 1` succeeded; no migration or data mutation was run.
 - System PATH does not expose `php`/`composer`; direct Laragon paths work. Runtime extensions outside the selected PHP are not verified here.
 
@@ -19,7 +19,7 @@
 | Phase | Name | Status |
 |---|---|---|
 | 00 | Architecture and requirements freeze | Accepted by user on 2026-12-23; ADR-0001–0010 Accepted |
-| 01 | Laravel 13 project foundation | In progress — initial commit/push and local checks pass; hosted CI rerun pending |
+| 01 | Laravel 13 project foundation | Technically complete — hosted checks pass; user acceptance pending |
 | 02 | Core and Admin foundation | Not started |
 | 03 | Plugin Engine and manifest registry | Not started |
 | 04 | Plugin lifecycle and dependencies | Not started |

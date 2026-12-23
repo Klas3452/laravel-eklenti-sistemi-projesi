@@ -2,8 +2,8 @@
 
 **Project:** `D:\laragon\www\pazar`
 **Phase 00:** Accepted by the user on 2026-12-23 (record: `PHASE_00_USER_ACCEPTANCE.md`)
-**Phase 01 status:** Foundation, initial commit, and push completed; acceptance is conditional on a successful hosted CI rerun and user acceptance.
-**Decision:** **CONDITIONAL PASS**
+**Phase 01 status:** Foundation, commits, push, MySQL check, and hosted CI completed; Phase 01 user acceptance is pending.
+**Decision:** **PASS — technical criteria met; user acceptance pending**
 
 ## 1. Phase summary
 
@@ -75,7 +75,7 @@ Added `docs/Architecture/DEVELOPMENT_ENVIRONMENT.md` covering verified Laragon p
 | Secret/database tracked-file scan | Pass — no prohibited secret/database/dependency/runtime paths are staged; `.env.example` remains included |
 | `git diff --check` | Pass |
 | `git diff --cached --check` | Markdown whitespace cleaned in 19 documents; three trailing whitespace lines remain in the existing Laravel welcome view and two JSON schemas have an extra EOF blank line |
-| CI workflow | Run #1 missing `bootstrap/cache`; run #2 tests missing `APP_KEY`; runtime-directory and ephemeral-key fixes added; run #3 pending |
+| CI workflow | Run #1 exposed missing `bootstrap/cache`; run #2 exposed missing `APP_KEY`; fixes pushed; run #3 passed every step |
 
 No pre-existing failing tests were observed.
 
@@ -131,4 +131,4 @@ The local `.git` metadata was initialized. `composer.json`, `composer.lock`, PHP
 
 ## 16. Final status
 
-**CONDITIONAL PASS.** Local implementation, MySQL read-only connectivity, first commit, and push passed. Hosted CI run #1 exposed a missing `bootstrap/cache`; run #2 exposed a missing `APP_KEY` during tests. Both workflow fixes are in progress; run #3 must pass before Phase 01 can be accepted. Do not begin Phase 02 until hosted checks pass and the user accepts Phase 01.
+**PASS.** Local implementation, MySQL read-only connectivity, three non-force pushes, and hosted CI run #3 passed. The two earlier CI failures and fixes are recorded above. Phase 01 is technically complete but awaits user acceptance. Do not begin Phase 02 until the user accepts Phase 01.

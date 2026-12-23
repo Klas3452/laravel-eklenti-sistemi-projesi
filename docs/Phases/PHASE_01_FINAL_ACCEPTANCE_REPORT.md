@@ -3,7 +3,7 @@
 **Project:** `D:\laragon\www\pazar`
 **Date:** 2026-12-23
 **Phase 00:** Accepted by user; ADR-0001–0010 remain Accepted.
-**Phase 01 result:** **CONDITIONAL PASS — hosted CI rerun pending.**
+**Phase 01 result:** **PASS — technical acceptance criteria verified; user phase acceptance still required.**
 
 ## 1. Scope and preserved work
 
@@ -11,8 +11,8 @@ The existing Phase 01 foundation remains intact. The Laravel runtime, Composer d
 
 ## 2. Git working tree and staged snapshot
 
-- Local repository: branch `main`, initial commit created and pushed; `main` tracks `origin/main`.
-- `git status --short`: clean immediately after the initial push; a CI follow-up workflow edit is now pending locally.
+- Local repository: branch `main`; `main` tracks `origin/main`.
+- `git status --short`: clean after the latest push.
 - Pre-commit `git diff --cached --stat`: **108 files changed, 42,587 insertions** after the permitted Markdown whitespace cleanup, MySQL configuration, and pre-commit inventory.
 - Pre-commit `git diff --cached --name-only`: all 108 paths reviewed and classified as project source, configuration, or documentation.
 - `git diff --check`: passed; no unstaged whitespace errors.
@@ -29,10 +29,18 @@ The staged paths were checked against secret and generated-path patterns. **No p
 - `git config user.name`: `Klas3452`.
 - `git config user.email`: `gencsarp@gmail.com`.
 - `origin`: `https://github.com/Klas3452/laravel-eklenti-sistemi-projesi.git`.
-- Git Credential Manager authenticated the `Klas3452` account. Authenticated `git ls-remote --heads --tags origin` returned no refs; the remote is empty.
+- Git Credential Manager authenticated the `Klas3452` account. Authenticated `git ls-remote --heads --tags origin` returned no refs before the initial commit. Afterward, `origin/main` was verified at the latest pushed commit.
 - Initial commit and push succeeded without force.
 
-Initial commit: `e32f5b639a378c312945e70648945637917d7a9e`, message `chore: establish Laravel 13 platform foundation`. Push to `origin/main` succeeded without force. Remote `main` points to this commit.
+Commit history:
+
+| Commit | Message | Push |
+|---|---|---|
+| `e32f5b639a378c312945e70648945637917d7a9e` | `chore: establish Laravel 13 platform foundation` | Passed; 108 files, non-force |
+| `3dc6a0d57a63c525ac7bddd80eca5de69b1112e3` | `ci: prepare Laravel runtime directories` | Passed; non-force |
+| `f9192472c617d2666b7f2c620625106041afbef8` | `ci: set ephemeral app key for Laravel tests` | Passed; non-force |
+
+Remote `main` points to `f9192472c617d2666b7f2c620625106041afbef8`.
 
 The first commit message is `chore: establish Laravel 13 platform foundation`. The user authorized this commit and push flow; force push will not be used.
 
@@ -44,15 +52,15 @@ The first commit message is `chore: establish Laravel 13 platform foundation`. T
 
 `.github/workflows/quality.yml` is present. It selects PHP 8.3 and runs lock-based Composer install, Composer validation, the Laravel 13 platform guard, Artisan bootstrap, PHPUnit/Laravel tests, Pint, and ignore/secret checks with read-only workflow permissions.
 
-Local evidence: PHP 8.3.26, Laravel Framework 13.49.0, Composer validation passed, platform guard passed, 2 tests/2 assertions passed, and Pint passed. Hosted run #1 failed because `bootstrap/cache` was absent on the clean runner ([run #1](https://github.com/Klas3452/laravel-eklenti-sistemi-projesi/actions/runs/51340246182)); runtime-directory preparation fixed that. Run #2 then passed Composer install, Composer validation, the Laravel version guard, and Artisan bootstrap, but PHPUnit failed because `APP_KEY` was absent ([run #2](https://github.com/Klas3452/laravel-eklenti-sistemi-projesi/actions/runs/51341382494)). The workflow now generates a per-run ephemeral test key before PHPUnit. The second CI fix is not yet pushed; run #3 is pending.
+Local evidence: PHP 8.3.26, Laravel Framework 13.49.0, Composer validation passed, platform guard passed, 2 tests/2 assertions passed, and Pint passed. Hosted run #1 failed because the clean runner lacked `bootstrap/cache` ([run #1](https://github.com/Klas3452/laravel-eklenti-sistemi-projesi/actions/runs/51340246182)); workflow runtime-directory preparation fixed it. Run #2 passed Composer install, metadata validation, version guard, and Artisan bootstrap, but PHPUnit failed because `APP_KEY` was absent ([run #2](https://github.com/Klas3452/laravel-eklenti-sistemi-projesi/actions/runs/51341382494)). The workflow now creates runtime directories and a per-run ephemeral app key. Hosted run #3 passed every step on commit `f9192472c617d2666b7f2c620625106041afbef8` ([run #3](https://github.com/Klas3452/laravel-eklenti-sistemi-projesi/actions/runs/51341899671)): PHP 8.3, locked Composer install, Composer validation, Laravel 13 guard, Artisan bootstrap, PHPUnit, Pint, and ignore/secret checks.
 
 ## 7. Final decision
 
-**CONDITIONAL PASS.** Local application and quality checks pass, the staged-path/content safety scan found no prohibited files or high-confidence credential signatures, MySQL read-only connectivity passed, and the initial commit was pushed to the initially empty remote. Phase 01 cannot receive PASS until the ephemeral test-key fix is pushed and every hosted CI step succeeds. Phase 02 remains gated on Phase 01 user acceptance.
+**PASS.** The initial commit and both CI fixes are pushed without force. Hosted run #3 passes all required checks. The MySQL connection passes a read-only check, and no database changes were made. `.env` stayed ignored, `.env.example` is committed, and the secret/path scan found no prohibited content. Markdown whitespace was corrected as requested; remaining initial-snapshot whitespace findings are limited to three Laravel welcome-view lines and extra EOF blank lines in two JSON schemas, which were left unchanged because the instruction limited formatting edits to Markdown. Phase 01 is technically ready for user acceptance; Phase 02 remains gated on that decision.
 
 ## 8. Commit inventory
 
-The pre-commit staged file list is recorded below. Post-commit verification found the same 108 paths in commit `e32f5b639a378c312945e70648945637917d7a9e`; `git show --pretty=format: --name-only HEAD` matched the recorded pre-commit inventory exactly.
+The pre-commit staged file list is recorded below. Post-commit verification found the same 108 paths in commit `e32f5b639a378c312945e70648945637917d7a9e`; `git show --pretty=format: --name-only e32f5b639a378c312945e70648945637917d7a9e` matched the recorded pre-commit inventory exactly. The later two CI commits changed four files each and were pushed to the same `main` branch.
 
 ### Pre-commit staged paths
 
